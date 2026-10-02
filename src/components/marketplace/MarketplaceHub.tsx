@@ -563,55 +563,66 @@ export default function MarketplaceHub({ onBackToMain }: MarketplaceHubProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {packages.map((pkg) => {
                 const price = currency === 'USD' ? pkg.priceUSD : pkg.priceNGN;
+                
+                // Tier-based styling
+                const tierStyles = {
+                  GOLD: 'border-amber-400/50 shadow-amber-900/20',
+                  SILVER: 'border-slate-500/30 shadow-slate-900/20',
+                  BRONZE: 'border-orange-700/30 shadow-orange-900/20'
+                };
 
                 return (
                   <div
                     key={pkg.id}
-                    className={`bg-slate-900 border rounded-2xl p-6 flex flex-col justify-between space-y-5 relative ${
-                      pkg.popular
-                        ? 'border-amber-500 shadow-xl ring-1 ring-amber-500/50'
-                        : 'border-slate-800 hover:border-amber-500/40'
-                    }`}
+                    className={`bg-slate-900 border-2 rounded-2xl p-6 flex flex-col justify-between space-y-5 relative ${
+                      tierStyles[pkg.tier as keyof typeof tierStyles] || 'border-slate-800'
+                    } ${pkg.popular ? 'ring-2 ring-amber-500/30' : ''}`}
                   >
                     {pkg.popular && (
                       <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-amber-600 text-slate-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
-                        MOST PRESTIGIOUS TIER
+                        Most Popular
                       </div>
                     )}
 
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       <div>
-                        <span className="text-[10px] bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-mono font-bold">
+                        <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold border ${
+                          pkg.tier === 'GOLD' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' :
+                          pkg.tier === 'SILVER' ? 'bg-slate-500/10 text-slate-300 border-slate-500/30' :
+                          'bg-orange-800/10 text-orange-400 border-orange-800/30'
+                        }`}>
                           {pkg.tier} PARTNERSHIP
                         </span>
-                        <h4 className="text-xl font-bold text-white mt-1">{pkg.name}</h4>
-                        <p className="text-xs text-amber-300/90 font-medium mt-0.5">{pkg.tagline}</p>
+                        <h4 className="text-2xl font-bold text-white mt-1 font-serif">{pkg.name}</h4>
+                        <p className="text-xs text-slate-300/90 font-medium mt-1">{pkg.tagline}</p>
                       </div>
 
-                      <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono">
+                      <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 font-mono">
                         {pkg.isCustomPrice ? (
                           <span className="text-lg font-bold text-amber-400">Custom Agreement</span>
                         ) : (
                           <div>
-                            <span className="text-2xl font-black text-amber-400">
+                            <span className="text-3xl font-black text-white">
                               {currencySymbol}{(price || 0).toLocaleString()}
                             </span>
                             <span className="text-xs text-slate-400 ml-1">{currency}</span>
                           </div>
                         )}
-                        <span className="text-[10px] text-slate-500 block mt-0.5">
-                          {pkg.slotsAvailable} of {pkg.slotsTotal} Slot(s) Remaining
+                        <span className="text-[10px] text-slate-500 block mt-1">
+                          {pkg.slotsAvailable} / {pkg.slotsTotal} Slots Remaining
                         </span>
                       </div>
 
-                      {/* Benefits Checklist */}
                       <div className="space-y-2 text-xs">
                         <span className="text-slate-400 font-bold uppercase tracking-wider text-[10px] block">
-                          Included Privileges & Deliverables:
+                          Core Privileges:
                         </span>
                         {pkg.benefits.map((benefit, bIdx) => (
                           <div key={bIdx} className="flex items-start space-x-2 text-slate-300">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
+                              pkg.tier === 'GOLD' ? 'text-amber-400' :
+                              pkg.tier === 'SILVER' ? 'text-slate-400' : 'text-orange-600'
+                            }`} />
                             <span className="leading-snug">{benefit}</span>
                           </div>
                         ))}
@@ -621,13 +632,15 @@ export default function MarketplaceHub({ onBackToMain }: MarketplaceHubProps) {
                     <button
                       type="button"
                       onClick={() => handleAddPackageToCart(pkg)}
-                      className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center space-x-2 transition shadow-lg"
+                      className={`w-full py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center space-x-2 transition shadow-lg border-2 ${
+                        pkg.tier === 'GOLD' ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 border-amber-500' :
+                        pkg.tier === 'SILVER' ? 'bg-slate-700 hover:bg-slate-600 text-white border-slate-600' :
+                        'bg-orange-900 hover:bg-orange-800 text-orange-100 border-orange-800'
+                      }`}
                     >
                       <Package className="w-4 h-4" />
-                      <span>Select {pkg.name}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>Select {pkg.name} Tier</span>
                     </button>
-
                   </div>
                 );
               })}
