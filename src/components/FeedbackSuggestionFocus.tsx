@@ -76,19 +76,20 @@ export default function FeedbackSuggestionFocus() {
                 <div className="h-16 w-16 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-2 shadow-inner">
                   <CheckCircle className="h-8 w-8" />
                 </div>
-                <h3 className="text-2xl font-serif font-bold text-white uppercase tracking-wider">Insight Transmitted</h3>
+                <h3 className="text-2xl font-serif font-bold text-white uppercase tracking-wider">Feedback Not Sent</h3>
                 <p className="text-sm text-gray-400 max-w-md">
-                  Your feedback has been securely submitted to the Domislink Editorial & Research Board for review.
+                  Feedback submission is not connected yet. Nothing has been sent or saved.
                 </p>
                 <button 
                   onClick={() => setSubmitted(false)}
                   className="mt-6 px-6 py-2 border border-[#D4AF37]/50 text-[#D4AF37] rounded hover:bg-[#D4AF37]/10 transition-colors text-xs tracking-widest uppercase font-bold"
                 >
-                  Submit Another Insight
+                  Return to Form
                 </button>
               </div>
             ) : (
-              <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="space-y-5">
+              <form onSubmit={(e) => { e.preventDefault(); setSubmitted(false); }} className="space-y-5">
+                <p role="status" className="text-sm text-gray-300">Feedback submission is temporarily unavailable. Nothing entered here will be sent or saved.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="block text-[10px] font-mono text-gray-400 uppercase tracking-wider">Full Name / Callsign</label>
@@ -124,11 +125,11 @@ export default function FeedbackSuggestionFocus() {
 
                 <div className="pt-4">
                   <button 
-                    type="submit"
+                    type="submit" disabled
                     className="w-full flex items-center justify-center space-x-2 py-3.5 bg-gradient-to-r from-[#D4AF37] to-[#B89025] hover:from-[#B89025] hover:to-[#9A7B1C] text-[#0A192F] font-bold rounded shadow-lg hover:shadow-xl transition-all text-sm tracking-widest uppercase"
                   >
                     <Send className="h-4 w-4" />
-                    <span>Transmit Feedback to Board</span>
+                    <span>Submission unavailable</span>
                   </button>
                 </div>
               </form>
